@@ -42,44 +42,21 @@ if command -v fzf >/dev/null 2>&1; then
   unset _dotfiles_fzf_init
 fi
 
-# Prefer the richer bash-git-prompt when it is already installed. The fallback
-# below keeps the prompt useful on a clean machine without another dependency.
-_dotfiles_git_prompt_loaded=0
-for _dotfiles_git_prompt in \
-  "${BASH_GIT_PROMPT_FILE:-}" \
-  "$HOME/.bash-git-prompt/share/gitprompt.sh" \
-  "$HOME/.bash-git-prompt/gitprompt.sh" \
-  "${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/opt/bash-git-prompt/share/gitprompt.sh}" \
-  "/opt/homebrew/opt/bash-git-prompt/share/gitprompt.sh" \
-  "/usr/local/opt/bash-git-prompt/share/gitprompt.sh"; do
-  if [ "${DOTFILES_GIT_PROMPT:-auto}" != off ] &&
-     [ -n "$_dotfiles_git_prompt" ] && [ -r "$_dotfiles_git_prompt" ]; then
-    GIT_PROMPT_FETCH_REMOTE_STATUS="${GIT_PROMPT_FETCH_REMOTE_STATUS:-0}"
-    # shellcheck disable=SC1090
-    . "$_dotfiles_git_prompt"
-    _dotfiles_git_prompt_loaded=1
-    break
-  fi
-done
-unset _dotfiles_git_prompt
+_dotfiles_git_branch() {
+  command git symbolic-ref --short HEAD 2>/dev/null || \
+    command git rev-parse --short HEAD 2>/dev/null || true
+}
 
-if [ "$_dotfiles_git_prompt_loaded" -eq 0 ]; then
-  _dotfiles_git_branch() {
-    command git symbolic-ref --short HEAD 2>/dev/null || \
-      command git rev-parse --short HEAD 2>/dev/null || true
-  }
+_dotfiles_prompt() {
+  local exit_status="$?"
+  _dotfiles_branch="$(_dotfiles_git_branch)"
+  # Expand branch data as a variable, not as fresh prompt syntax.
+  # Substitutions inside the variable value are not evaluated recursively.
+  PS1='\u@\h:\w${_dotfiles_branch:+ [${_dotfiles_branch}]}\$ '
+  return "$exit_status"
+}
 
-  _dotfiles_prompt() {
-    local exit_status="$?"
-    _dotfiles_branch="$(_dotfiles_git_branch)"
-    # Expand branch data as a variable, not as fresh prompt syntax.
-    # Substitutions inside the variable value are not evaluated recursively.
-    PS1='\u@\h:\w${_dotfiles_branch:+ [${_dotfiles_branch}]}\$ '
-    return "$exit_status"
-  }
-
-  _dotfiles_add_prompt_hook _dotfiles_prompt first
-fi
+_dotfiles_add_prompt_hook _dotfiles_prompt first
 
 # fzf and tree remain optional; the aliases only exist when their commands do.
 if command -v tree >/dev/null 2>&1; then

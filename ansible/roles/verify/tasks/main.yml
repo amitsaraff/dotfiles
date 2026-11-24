@@ -18,7 +18,7 @@
   changed_when: false
 - name: Verify Bash Git prompt loads in an interactive login shell
   ansible.builtin.command:
-    argv: [bash, -lic, 'test "$_dotfiles_git_prompt_loaded" = 1 && declare -F git_prompt_list_themes >/dev/null']
+    argv: [bash, -lic, 'cd "$HOME/src/dotfiles" && _dotfiles_prompt && test -n "$_dotfiles_branch"']
   changed_when: false
 - name: Verify portable Git settings and retained credential helper
   ansible.builtin.command:

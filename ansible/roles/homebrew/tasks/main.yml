@@ -29,21 +29,3 @@
       #!/bin/sh
       exec /home/linuxbrew/.linuxbrew/bin/brew "$@"
   when: not ansible_check_mode
-- name: Inspect bash-git-prompt formula
-  ansible.builtin.command:
-    argv: [/home/linuxbrew/.linuxbrew/bin/brew, list, --versions, bash-git-prompt]
-  environment:
-    HOMEBREW_NO_AUTO_UPDATE: '1'
-    HOMEBREW_NO_ANALYTICS: '1'
-  register: brew_gitprompt
-  changed_when: false
-  failed_when: brew_gitprompt.rc not in [0, 1]
-  when: not ansible_check_mode
-- name: Install Bash Git prompt without upgrading existing formulae
-  ansible.builtin.command:
-    argv: [/home/linuxbrew/.linuxbrew/bin/brew, install, bash-git-prompt]
-  environment:
-    HOMEBREW_NO_AUTO_UPDATE: '1'
-    HOMEBREW_NO_ANALYTICS: '1'
-    HOMEBREW_NO_INSTALL_CLEANUP: '1'
-  when: not ansible_check_mode and brew_gitprompt.stdout == ''

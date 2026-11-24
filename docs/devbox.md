@@ -40,10 +40,8 @@ Tesseract, and Chromium-oriented browser OS libraries/Xvfb. `fd` and `bat` have
 conventional executable names in `~/.local/bin`, pointing to Ubuntu's binaries.
 
 Homebrew is installed at its supported Linux prefix, with a user-bin launcher
-for portable Bash discovery. It installs `bash-git-prompt`; existing apt tools
-are not duplicated. Routine provisioning disables Homebrew auto-update and
-does not upgrade installed formulae. The official bootstrap script is pinned
-by revision and SHA256.
+for portable Bash discovery. Provisioning does not install or upgrade Homebrew
+formulae. The official bootstrap script is pinned by revision and SHA256.
 
 User tools include checksum-pinned mise, uv and Pixi; pinned Node LTS and Go;
 user Python 3.13/3.14 and isolated PDM; Codex, Claude Code and Playwright CLI.
@@ -66,9 +64,8 @@ behavior before applying. Managed blocks in `.bashrc.local` and
 `.bash_profile.local` add mise, completions, and the Secret Service session bus.
 Other local overrides remain yours. `home/.gitconfig` supplies your author,
 aliases and default branch through a Git include; the box’s credential helper
-and other global settings remain outside the shared file. Bash loads the
-Homebrew prompt and disables remote-status fetching by default;
-`DOTFILES_GIT_PROMPT=off` still selects the standalone fallback.
+and other global settings remain outside the shared file. The Bash prompt shows
+the current Git branch or detached commit without fetching remote status.
 
 ## Attended encrypted authentication
 
@@ -235,4 +232,3 @@ keyring is unlocked, followed by the provider-side revocation as appropriate.
 - [GNOME Keyring daemon](https://wiki.gnome.org/Projects/GnomeKeyring/RunningDaemon)
 
 - [Homebrew Linux installation](https://docs.brew.sh/Homebrew-on-Linux)
-- [Homebrew bash-git-prompt formula](https://formulae.brew.sh/formula/bash-git-prompt)

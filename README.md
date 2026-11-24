@@ -21,7 +21,7 @@ the full machine setup described above.
 | tmux | `home/.tmux.conf` | `~/.tmux.conf` |
 
 Bash supports 3.2 and newer. Selected components require Vim, Neovim >= 0.9,
-and/or tmux >= 3.2. Git, fzf, tree and bash-git-prompt enhance the shell when
+and/or tmux >= 3.2. Git, fzf and tree enhance the shell when
 available; no plugin manager is needed. Unlimited Bash history is used only on
 Bash >= 4.3. Your existing terminal and terminfo must support `tmux-256color`.
 
@@ -163,11 +163,9 @@ Local files are ignored and never part of the capture allowlist. For example,
 corporate PATHs, certificate paths and environment settings belong in the shell
 local files. Prefer a credential store to plaintext credentials even there.
 
-Optional existing fzf and bash-git-prompt integrations execute trusted local code.
-Devbox provisioning installs these dependencies, tree and Bash completion;
-configuration-only use keeps them optional.
-Set `DOTFILES_GIT_PROMPT=off` **before** sourcing the Bash config to use the built-in
-prompt regardless of installed third-party prompts. TPM is not installed or
+The Bash prompt shows the current branch or detached commit when Git is available.
+Devbox provisioning installs Git, fzf, tree and Bash completion; configuration-only
+use keeps them optional. TPM is not installed or
 started automatically. If you intentionally use it, manage it yourself and add
 its setup to `~/.tmux.conf.local`.
 

@@ -27,7 +27,6 @@ class DotfilesTests(unittest.TestCase):
             "PATH": f"{self.bin}:/usr/bin:/bin",
             "TMPDIR": str(self.base),
             "TERM": "xterm-256color",
-            "DOTFILES_GIT_PROMPT": "off",
         }
         self.stub("nvim", 'printf "NVIM v0.9.5\\n"')
         self.stub("tmux", 'printf "tmux 3.2a\\n"')
@@ -320,18 +319,20 @@ _dotfiles_prompt
             "_dotfiles_prompt", "echo FIRST", "echo SECOND", "_dotfiles_history_sync",
         ])
 
-    def test_homebrew_git_prompt_is_loaded_from_prefix_with_spaces(self):
-        prefix = self.base / "brew prefix"
-        share = prefix / "opt/bash-git-prompt/share"
-        share.mkdir(parents=True)
-        (share / "gitprompt.sh").write_text("GIT_PROMPT_TEST_MARKER=loaded\n")
-        self.env["HOMEBREW_PREFIX"] = str(prefix)
-        self.env["DOTFILES_GIT_PROMPT"] = "auto"
-        output = self.shell(
-            f". '{self.repo}/home/.bashrc'; "
-            'printf "%s:%s:%s" "$_dotfiles_git_prompt_loaded" "$GIT_PROMPT_TEST_MARKER" "$GIT_PROMPT_FETCH_REMOTE_STATUS"'
-        )
-        self.assertEqual(output, "1:loaded:0")
+    def test_prompt_ignores_legacy_plugin_and_handles_incomplete_clone(self):
+        legacy = self.home / ".bash-git-prompt"
+        legacy.mkdir()
+        (legacy / "gitprompt.sh").write_text("echo legacy-prompt-loaded >&2; exit 1\n")
+        (self.bin / "git").unlink()
+        clone = self.base / "clone"
+        subprocess.run(["git", "init", "-q", "-b", "main", str(clone)], env=self.env, check=True)
+        head = clone / ".git/HEAD"
+        head.write_text("ref: refs/heads/.invalid\n")
+        source = f". '{self.repo}/home/.bashrc'"
+        render = f"{source}; cd '{clone}'; _dotfiles_prompt; " 'printf "<%s>" "$_dotfiles_branch"'
+        self.assertEqual(self.shell(render), "<>")
+        head.write_text("ref: refs/heads/main\n")
+        self.assertEqual(self.shell(render), "<main>")
 
     def test_macos_detection_and_path_output(self):
         source = f". '{self.repo}/home/.bashrc'"
