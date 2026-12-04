@@ -1,0 +1,30 @@
+font-family = JetBrains Mono
+font-size = 14
+
+cursor-style-blink = false
+
+# Window and scrollback
+working-directory = home
+window-width = 80
+window-height = 25
+unfocused-split-opacity = 1
+scrollbar = never
+scrollback-limit-bytes = unlimited
+macos-non-native-fullscreen = true
+bell-features = no-system,no-audio,no-attention,no-title,border
+
+# Keep the existing Ghostty Option and selection settings.
+macos-option-as-alt = left
+copy-on-select = clipboard
+
+# iTerm2's editing keys beyond Ghostty's existing Cmd/Option-arrow bindings.
+keybind = alt+backspace=text:\x1b\x7f
+keybind = alt+delete=esc:d
+keybind = delete=text:\x04
+
+# Use the same terminal type as iTerm2 during the trial, including over SSH.
+term = xterm-256color
+shell-integration-features = no-cursor
+
+# Run Homebrew Bash as a login shell so it loads ~/.bash_profile.
+command = direct:/opt/homebrew/bin/bash --login

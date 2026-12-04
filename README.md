@@ -174,6 +174,27 @@ edge, navigation crosses into the adjacent tmux pane; standalone Neovim does not
 invoke tmux. Vim/Neovim swap and backup files are disabled by preference; change
 that in your local override if crash recovery is more important.
 
+## Bash 5 on Apple Silicon Macs
+
+Install Homebrew Bash with `brew install bash`. The user account can keep
+`/bin/bash` as its macOS login shell. Each terminal can launch Homebrew Bash
+as a login shell and load the shared `~/.bash_profile`.
+
+- **Ghostty.** Use [the repository config](macos/ghostty/config.ghostty) at
+  `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty`.
+  Back up any existing config before replacing it or linking it to this file.
+  Reload with Cmd+Shift+Comma and open a new tab. Ghostty loads its Bash integration
+  automatically with Bash 5.
+- **iTerm2.** In Settings → Profiles → General, set the Default profile's
+  command to **Custom Shell** and enter `/opt/homebrew/bin/bash`.
+- **tmux.** The shared config sets `default-shell` to Homebrew Bash on macOS
+  when the executable is present. Reload a running server with
+  `tmux source-file ~/.tmux.conf`. New windows and splits use that setting.
+  An explicit setting in `~/.tmux.conf.local` takes precedence.
+
+Run `echo "$BASH_VERSION"` in a new terminal tab and a new tmux split to
+verify that both launch Bash 5.
+
 ## Capture portable changes
 
 ```bash
